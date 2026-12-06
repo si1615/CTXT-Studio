@@ -1,0 +1,45 @@
+=== Diacritics & Latin Extensions ===
+Café, naïve, résumé, façade, jalapeño, Zürich, Łódź, Reykjavík, Çelik, Ångström
+Pangram-ish mix: Ǣ ǣ Ǽ ǽ Ǿ ǿ Ḃ ḃ Ḑ ḑ Ḝ ḝ Ḣ ḣ Ị ị Ŀ ŀ Ṕ ṕ Ṡ ṡ Ẁ ẁ Ẃ ẃ Ỹ ỹ
+
+=== Cyrillic, Greek, Arabic & CJK ===
+Cyrillic: Привет, мир! Съешь ещё этих мягких французских булок, да выпей же чаю.
+Greek: Καλημέρα κόσμε — α, β, γ, δ, ε, ζ, η, θ, ι, κ, λ, μ, ν, ξ, ο, π, ρ, σ/ς, τ, υ, φ, χ, ψ, ω, Ω
+Arabic (RTL): مرحبا بالعالم — نص عربي لاختبار اتجاه الكتابة من اليمين إلى اليسار.
+Hebrew (RTL): שלום עולם — בדיקת יישור טקסט מימין לשמאל ותווים עבריים.
+Japanese: 吾輩は猫である。名前はまだ無い。カタカナ・ひらがな・漢字（東京・桜・猫）
+Korean: 한글 테스트 — 가나다라마바사 아자차카타파하
+
+=== Math, Punctuation & Symbols ===
+Math: ∀x ∈ ℝ, ∃y > 0 : f(x) = ∑(i=1..n) [ ∫₀¹ e⁻ˣ dx ≈ 0.6321 ] ≠ ∞, √2, ≈, ≡, ≤, ≥, ±, ×, ÷, ∅, ⊂, ⊃, ¬, ∧, ∨, ⊕, ⊗
+Dashes & Quotes: – (en), — (em), ― (horizontal bar), “smart double”, ‘smart single’, «guillemets», ‹single›, … (ellipsis), • (bullet), §, ¶, †, ‡, ※
+Arrows & Currency: ← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ⇐ ⇑ ⇒ ⇓ ⇔ ➔ ➜ ➤ | € £ ¥ ₹ ₩ ₽ ฿ ₺ ₫ ₦ ₡ ₱
+
+=== Box Drawing & Block Elements ===
+┌──────────────────────┬──────────────────────┐
+│ Top-Left Box Cell    │ Top-Right Box Cell   │
+├──────────────────────┼──────────────────────┤
+│ ░ Light  ▒ Medium    │ ▓ Dark   █ Full      │
+└──────────────────────┴──────────────────────┘
+
+=== Combining Marks, Zero-Width & Emoji ===
+Combining accents: e + \u0301 = é | a + \u0308 + \u0323 = ạ̈ | Z + \u0336 + \u0303 = Z̶̃
+ZWJ & Skin Tones: 👋 👋🏻 👋🏽 👋🏿 | 👨‍👩‍👧‍👦 | 👩🏽‍💻 | 🏳️‍🌈 | 🇺🇸 🇯🇵 🇬🇧 🇨🇦
+Misc Emoji: 🚀 🛠️ 🧪 ✨ 📝 🔍 ⚠️ ✅ 🧠 🦊 🌵 ☕ 🎵 ⚡
+
+=== Control & Format Characters ===
+# Note: Raw control chars may be stripped, escaped, or rendered as replacement glyphs/badges by browsers or editors.
+# ASCII C0 (U+0000..U+001F) & DEL (U+007F):
+NUL=\x00 SOH=\x01 STX=\x02 ETX=\x03 EOT=\x04 ENQ=\x05 ACK=\x06 BEL=\x07
+BS=\x08 TAB=\x09 LF=\x0A VT=\x0B FF=\x0C CR=\x0D SO=\x0E SI=\x0F
+DLE=\x10 DC1=\x11 DC2=\x12 DC3=\x13 DC4=\x14 NAK=\x15 SYN=\x16 ETB=\x17
+CAN=\x18 EM=\x19 SUB=\x1A ESC=\x1B FS=\x1C GS=\x1D RS=\x1E US=\x1F DEL=\x7F
+
+# C1 Controls (U+0080..U+009F) & Unicode Format/Bidi Controls:
+C1 sample: PAD=\u0080 NEL=\u0085 SSA=\u0098 CSI=\u009B OSC=\u009D
+Zero-width & joiners: ZWSP=[a\u200Bb] ZWNJ=[a\u200Cc] ZWJ=[a\u200Dd] WJ=[a\u2060e]
+Bidi & isolate marks: LRM=[a\u200Eb] RLM=[a\u200Fb] LRE=[\u202Aabc\u202C] RLE=[\u202Babc\u202C] PDF=[\u202C] LRI=[\u2066abc\u2069] RLI=[\u2067abc\u2069]
+Soft hyphen & BOM: SHY=[hy\u00ADphen] BOM=[\uFEFF]
+
+# Python / JS literal snippet for pasting or writing raw bytes into a file:
+# raw = "A\x00\x07\x0b\x0c\x1b[31mRED\x1b[0m\x7f\u200b\u202e\ufeffB"
