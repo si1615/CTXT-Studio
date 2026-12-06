@@ -1,0 +1,45 @@
+name: Build Windows & Linux Apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux Tkinter dependency
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip && pip install pyinstaller
+
+      - name: Build Windows executable
+        if: runner.os == 'Windows'
+        run: pyinstaller --noconfirm --onefile --windowed --name CTXT-Studio ctxt_studio.py
+
+      - name: Build Linux executable
+        if: runner.os == 'Linux'
+        run: pyinstaller --noconfirm --onefile --windowed --name CTXT-Studio ctxt_studio.py
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CTXT-Studio-${{ matrix.os }}
+          path: dist/*
